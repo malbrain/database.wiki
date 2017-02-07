@@ -81,3 +81,30 @@ Insert a key into an index
 ```
 DbStatus insertKey(DbHandle hndl[1], void *key, uint32_t len);
 ```
+
+Create a document iterator
+
+```
+DbStatus createIterator(DbHandle hndl[1], DbHandle docHndl[1], ObjId txnId, Params *params);
+```
+
+Advance iterator forward to the next document version visible under the iterator's transaction/timestamp.
+
+```
+Ver *iteratorNext(DbHandle hndl[1]);
+```
+Advance iterator backward to the previous document version visible under the iterator's transaction/timestamp.
+
+```
+Ver *iteratorNext(DbHandle hndl[1]);
+```
+
+Seek iterator to a specific document ID
+
+```
+Ver *iteratorSeek(DbHandle hndl[1], IteratorPos pos, ObjId docId);
+```
+
+
+
+Advance iterator backward to the previous document
