@@ -17,6 +17,7 @@ Create/Open an index file under a docStore using the params array of options.  T
 ```
 DbStatus createIndex(DbHandle hndl[1], DbHandle docHndl[1], char *name, uint32_t nameLen, void *keySpec, uint16_t specSize, Params *params);
 ```
+
 Create new cursor for the given index.  txnId is specified if the cursor is operating under an active transaction.
 
 ```
@@ -28,6 +29,7 @@ Release one of the returned handles and render it invalid.
 ```
 DbStatus closeHandle(DbHandle hndl[1]);
 ```
+
 Reposition the cursor according to the given operation op, and the key and keyLen.  
 
 ```
@@ -58,24 +60,24 @@ DbStatus keyAtCursor(DbHandle hndl[1], uint8_t **key, uint32_t *keyLen);
 
 Fetch a document from a docStore by docId.  Return a pointer to it in doc.
 
-...
+```
 DbStatus fetchDoc(DbHandle hndl[1], Doc **doc, ObjId docId);
-...
+```
 
 Store a new document in a docStore. Return the new docId for the document
 
-...
+```
 DbStatus storeDoc(DbHandle hndl[1], void *obj, uint32_t objSize, ObjId *docId, ObjId txnId);
-...
+```
 
 Delete a key from an index
 
-...
+```
 DbStatus deleteKey(DbHandle hndl[1], void *key, uint32_t len);
-...
+```
 
 Insert a key into an index
 
-...
+```
 DbStatus insertKey(DbHandle hndl[1], void *key, uint32_t len);
-...
+```
