@@ -96,7 +96,7 @@ Ver *iteratorNext(DbHandle hndl[1]);
 Advance iterator backward to the previous document version visible under the iterator's transaction/timestamp.
 
 ```
-Ver *iteratorNext(DbHandle hndl[1]);
+Ver *iteratorPrev(DbHandle hndl[1]);
 ```
 
 Seek iterator to a specific document ID
@@ -104,7 +104,3 @@ Seek iterator to a specific document ID
 ```
 Ver *iteratorSeek(DbHandle hndl[1], IteratorPos pos, ObjId docId);
 ```
-
-
-
-Advance iterator backward to the previous document
