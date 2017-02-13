@@ -18,10 +18,10 @@ Create/Open an index file under a docStore using the params array of options.  T
 DbStatus createIndex(DbHandle hndl[1], DbHandle docHndl[1], char *name, uint32_t nameLen, void *keySpec, uint16_t specSize, Params *params);
 ```
 
-Create new cursor for the given index.  txnId is specified if the cursor is operating under an active transaction.
+Create new cursor for the given index.
 
 ```
-DbStatus createCursor(DbHandle hndl[1], DbHandle idxHndl[1], Params *params, ObjId txnId);
+DbStatus createCursor(DbHandle hndl[1], DbHandle idxHndl[1], Params *params);
 ```
 
 Release one of the returned handles and render it invalid.
@@ -67,7 +67,7 @@ DbStatus fetchDoc(DbHandle hndl[1], Doc **doc, ObjId docId);
 Store a new document in a docStore. Return the new docId for the document
 
 ```
-DbStatus storeDoc(DbHandle hndl[1], void *obj, uint32_t objSize, ObjId *docId, ObjId txnId);
+DbStatus storeDoc(DbHandle hndl[1], void *obj, uint32_t objSize, ObjId *docId);
 ```
 
 Delete a key from an index
@@ -85,22 +85,22 @@ DbStatus insertKey(DbHandle hndl[1], void *key, uint32_t len);
 Create a document iterator
 
 ```
-DbStatus createIterator(DbHandle hndl[1], DbHandle docHndl[1], ObjId txnId, Params *params);
+DbStatus createIterator(DbHandle hndl[1], DbHandle docHndl[1], Params *params);
 ```
 
-Advance iterator forward to the next document version visible under the iterator's transaction/timestamp.
+Advance iterator forward to the next document.
 
 ```
-Ver *iteratorNext(DbHandle hndl[1]);
+void *iteratorNext(DbHandle hndl[1]);
 ```
-Advance iterator backward to the previous document version visible under the iterator's transaction/timestamp.
+Advance iterator backward to the previous document.
 
 ```
-Ver *iteratorPrev(DbHandle hndl[1]);
+void *iteratorPrev(DbHandle hndl[1]);
 ```
 
-Seek iterator to a specific document ID
+Seek iterator to a specific document ID, return document
 
 ```
-Ver *iteratorSeek(DbHandle hndl[1], IteratorPos pos, ObjId docId);
+void *iteratorSeek(DbHandle hndl[1], IteratorPos pos, ObjId docId);
 ```
