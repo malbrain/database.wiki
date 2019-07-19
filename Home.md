@@ -1,12 +1,12 @@
 # Database API
 
-Create/Open a database file using the <params> array of options.  Fill-in hndl with the database handle.  If the database doesn't exist, it will be created from the filePath specified.  The database will contain the names, specifications, and options for all collection and index files that make up the database.  This allows deployment of a single file to instantiate an initial copy of the database in a new location.
+Create/Open a database file using the <params> array of options.  Fills-in hndl with the database handle.  If the database doesn't exist, it will be created from the filePath specified.  The database file will contain the names, specifications, and options for all collection and index files that make up the database.  This allows deployment of a single file to instantiate an initial copy of the database in a new location.
 
 ```
 DbStatus openDatabase(DbHandle hndl[1], char *filePath, uint32_t pathLen, Params *params);
 ```
 
-Create/Open a document store within the database dbHndl using the params array of options.  Fill-in hndl with the document collection file handle.  The docStore name and creation options are added to the database.  The docStore file name is constructed by concatenating a dot and the docStore name onto the database filePath.
+Create/Open a document store within the database dbHndl using the params array of options.  Fills-in hndl with the document collection file handle.  The docStore name and creation options are added or updated in the database.  The docStore file name is constructed by concatenating a dot and the docStore name onto the database filePath.
 
 ```
 DbStatus openDocStore(DbHandle hndl[1], DbHandle dbHndl[1], char *name, uint32_t nameLen, Params *params);
@@ -64,7 +64,7 @@ Fetch a document from a docStore by docId.  Return a pointer to it in doc.
 DbStatus fetchDoc(DbHandle hndl[1], Doc **doc, ObjId docId);
 ```
 
-Store a new document in a docStore. Return the new docId for the document
+Store a new document in a docStore. Return the newly created docId for the document
 
 ```
 DbStatus storeDoc(DbHandle hndl[1], void *obj, uint32_t objSize, ObjId *docId);
@@ -82,25 +82,36 @@ Insert a key into an index
 DbStatus insertKey(DbHandle hndl[1], void *key, uint32_t len);
 ```
 
-Create a document iterator
+Create a document iterator.  Return a handle for the iterator in hndl. 
 
 ```
 DbStatus createIterator(DbHandle hndl[1], DbHandle docHndl[1], Params *params);
 ```
 
-Advance iterator forward to the next document.
+Advance iterator forward and return a pointer to the next docid slot or NULL.
 
 ```
 void *iteratorNext(DbHandle hndl[1]);
 ```
-Advance iterator backward to the previous document.
+
+Advance iterator backward and return a pointer to the previous docId slot or NULL.
 
 ```
 void *iteratorPrev(DbHandle hndl[1]);
 ```
 
-Seek iterator to a specific document ID, return document
+Move iterator to a specific document ID, fill-in docId, and return a pointer to the document.
 
 ```
-void *iteratorSeek(DbHandle hndl[1], IteratorPos pos, ObjId docId);
+DbStatus moveIterator (DbHandle hndl[1], IteratorOp op, void **doc, ObjId *docId);
+
+//	Iterator operations
+
+typedef enum {
+	IterNext  = 'n',
+	IterPrev  = 'p',
+	IterBegin = 'b',
+	IterEnd   = 'e',
+	IterSeek  = 's',
+} IteratorOp;
 ```
