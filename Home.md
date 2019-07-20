@@ -115,3 +115,38 @@ typedef enum {
 	IterSeek  = 's',
 } IteratorOp;
 ```
+
+//	param slots
+
+```
+typedef enum {
+	Size = 0,		// total Params structure size
+	OnDisk,			// Arena resides on disk
+	InitSize,		// initial arena size
+	HndlXtra,		// extra bytes in handle struct
+	ObjIdSize,		// size of arena ObjId array element
+	MapXtra,		// local process extra map storage
+	ArenaXtra,		// extra bytes in arena
+	ResetVersion,	// reset arena version
+
+	IdxKeyUnique = 10,
+	IdxKeyDeferred,		// uniqueness constraints deferred to commit
+	IdxKeyAddr,			// index key definition address
+	IdxKeySparse,
+	IdxKeyPartial,		// offset of partial document
+	IdxKeyFlds,			// store field lengths in keys
+	IdxType,			// 0 for artree, 1 & 2 for btree
+	IdxNoDocs,			// stand-alone index file
+
+	Btree1Bits = 20,	// Btree1 set
+	Btree1Xtra,
+
+	Btree2Bits = 23,	// Btree2 set
+	Btree2Xtra,
+
+	CursorDeDup = 25,	// de-duplicate cursor results
+
+	UserParams = 30,
+	MaxParam = 64		// count of param slots defined
+} ParamSlot;
+```
