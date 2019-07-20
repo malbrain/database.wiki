@@ -116,9 +116,19 @@ typedef enum {
 } IteratorOp;
 ```
 
-//	param slots
+//	params array value types and slot assignments
 
 ```
+typedef union {
+	uint64_t intVal;
+	uint32_t offset;
+	double dblVal;
+	char charVal;
+	bool boolVal;
+	DbAddr addr;
+	void *obj;
+} Params;
+
 typedef enum {
 	Size = 0,		// total Params structure size
 	OnDisk,			// Arena resides on disk
@@ -150,3 +160,21 @@ typedef enum {
 	MaxParam = 64		// count of param slots defined
 } ParamSlot;
 ```
+
+//	types of handles/arenas
+
+~~~
+typedef enum {
+	Hndl_newarena = 0,
+	Hndl_catalog,
+	Hndl_database,
+	Hndl_docStore,
+	Hndl_artIndex,
+	Hndl_btree1Index,
+	Hndl_btree2Index,
+	Hndl_colIndex,
+	Hndl_iterator,
+	Hndl_cursor,
+	Hndl_txns
+} HandleType;
+~~~
